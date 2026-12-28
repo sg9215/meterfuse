@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meterfuse"
+version = "1.0.0"
+description = "The pre-call budget gate for AI agents: per-tool call, token and cost budgets enforced before each call with a persistent, integrity-checked ledger. Offline, fail-closed, zero dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Subhasish Giri" }]
+keywords = [
+    "ai-agents", "guardrails", "budget", "rate-limit", "cost-control",
+    "tool-calls", "circuit-breaker", "llm", "agent-safety",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Security",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+meterfuse = "meterfuse.cli:main"
+
+[tool.setuptools]
+packages = ["meterfuse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
