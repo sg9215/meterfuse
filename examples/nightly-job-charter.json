@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "defaults": {"receipt_ttl_seconds": 60},
+  "rules": [
+    {"id": "nightly-ceiling",
+     "tools": ["*"],
+     "max_calls": 200,
+     "max_tokens": 600000,
+     "max_cost": 1.0},
+    {"id": "scrape-window",
+     "tools": ["web.fetch"],
+     "max_calls": 30,
+     "window_seconds": 300}
+  ],
+  "max_wall_seconds": 3600
+}

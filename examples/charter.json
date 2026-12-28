@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "defaults": {
+    "scope": "day",
+    "receipt_ttl_seconds": 300
+  },
+  "max_wall_seconds": 1800,
+  "rules": [
+    {
+      "id": "search-daily",
+      "tools": [
+        "web.search",
+        "web.fetch"
+      ],
+      "max_calls": 120,
+      "max_tokens": 400000,
+      "max_cost": 2.5
+    },
+    {
+      "id": "write-burst",
+      "tools": [
+        "fs.write*",
+        "shell.write*"
+      ],
+      "max_calls": 40,
+      "window_seconds": 3600
+    },
+    {
+      "id": "expensive-model",
+      "tools": [
+        "llm.complete"
+      ],
+      "max_tokens": 2000000,
+      "max_cost": 10.0
+    }
+  ]
+}
