@@ -1,0 +1,4 @@
+# MeterFuse runtime dependencies: NONE.
+# The engine is Python 3.10+ stdlib only (json, hashlib, hmac, os,
+# tempfile, time, fnmatch, re, argparse). This file is intentionally
+# empty and exists so tooling that expects it finds the truth.
